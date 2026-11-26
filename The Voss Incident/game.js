@@ -18,12 +18,11 @@ const gameConfig = {
 // Keep the same fields for every act. Answers can be one string or an array of accepted answers.
 // Add or replace each act's clue, answer, hint, and transparent PNG path here.
 const gameActs = [
-  { title: "The Stopped Clock", clue: "The hands have stopped at midnight. What do you call the device that measures time?", answer: "CLOCK", hint: "Look at the object mentioned in the clue, not the time on its hands.", art: "assets/act-01.png" },
-  { title: "The Safe", clue: "A four-digit code is scratched into the desk: 4172. Enter the number to open the safe.", answer: "4172", hint: "The code is already written down. Check the desk carefully.", art: "assets/act-02.png" },
-  { title: "The Painted Door", clue: "A note says: “Look for the color of leaves in spring.” Enter the color.", answer: "GREEN", hint: "Think of the usual color of fresh leaves.", art: "assets/act-03.png" },
-  { title: "The Constellation", clue: "A note reads: 'The hunter watches from above.' Name the constellation.", answer: "ORION", hint: "Look for the famous constellation named after a hunter in Greek mythology.", art: "assets/act-04.png" },
-  { title: "The Final Note", clue: "A note reads TWENTY-THREE. Enter the number in digits.", answer: ["23", "TWENTY-THREE", "TWENTY THREE"], hint: "Write the words as numerals.", art: "assets/act-05.png" },
-  { title: "The Exit", clue: "Six acts brought you here. Enter the number of acts to unlock the door.", answer: "6", hint: "Count the acts in this game.", art: "assets/act-06.png" }
+  { title: "The locker", clue: "	This was Dan's old locker. I'm pretty sure that the code has to be one of his favourite symbols or words.", answer: "omega", hint: "Assemble and look into the corner of the diorama. The symbol should appear there", art: "assets/act-01.png" },
+  { title: "Get out", clue: "The door has an keypad", answer: "835", hint: "The code is in the sudoku's middle cell. Check the first article to see which numbers the code has. ", art: "assets/act-02.png" },
+  { title: "Exit door", clue: "Which tile is door T6 located on? (eg. F2)", answer: "D6", hint: "T3 is on tile ...", art: "assets/act-03.png" },
+  { title: "The antechamber", clue: "How many key pins you have to unlock?", answer: ["4", "four"], hint: "After resolving the math equations, connect the results on the numbers sheet", art: "assets/act-04.png" },
+  { title: "The lab", clue: "What is the antidote?", answer: ["averyx 17", "averyx17", "averyx-17"] , hint: "NO!", art: "assets/act-05.png" },
 ];
 
 const actsRoot = document.querySelector("#acts");
@@ -51,7 +50,9 @@ try {
     completedAt = Number.isFinite(saved.completedAt) ? saved.completedAt : null;
     const solvedCount = Math.max(0, Math.min(gameActs.length, Number(saved.solvedCount) || 0));
     for (let i = 0; i < solvedCount; i++) solved.add(i);
+    if (solvedCount === gameActs.length && !completedAt) completedAt = Date.now();
     viewIndex = solvedCount;
+    if (completedAt) saveGame();
   }
 } catch {
   // The game still works for this visit if browser storage is unavailable.
